@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SMK Electronics</title>
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">SMK</div>
+                <div class="logo-text">
+                    <span class="logo-name">SMK Electronics</span>
+                    <span class="logo-sub">Admin Console</span>
+                </div>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Toggle Navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="products.html" class="nav-link">Products & Services</a>
+                <a href="careers.html" class="nav-link">Careers</a>
+                <a href="contact.html" class="nav-link">Contact Us</a>
+                <a href="admin.html" class="nav-btn">Admin Panel</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Area -->
+    <section class="admin-layout">
+        <div class="container">
+            
+            <!-- Dashboard Title -->
+            <div class="admin-header">
+                <div class="admin-title-area">
+                    <h1>Management Dashboard</h1>
+                    <p>Review customer inquiries, job applications, and download excel reports</p>
+                </div>
+                <div>
+                    <a href="index.html" class="btn btn-secondary" style="font-size:13px; padding: 8px 16px;">&larr; Public Site</a>
+                </div>
+            </div>
+
+            <!-- Metrics Indicators -->
+            <div class="admin-metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h3>Total Inquiries</h3>
+                        <div class="metric-val" id="metricTotalInquiries">0</div>
+                    </div>
+                    <div class="metric-icon-box">✉️</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h3>Unread Inquiries</h3>
+                        <div class="metric-val" id="metricUnreadInquiries">0</div>
+                    </div>
+                    <div class="metric-icon-box">🔔</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h3>Total Applicants</h3>
+                        <div class="metric-val" id="metricTotalApplications">0</div>
+                    </div>
+                    <div class="metric-icon-box">👤</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h3>Pending Apps</h3>
+                        <div class="metric-val" id="metricPendingApplications">0</div>
+                    </div>
+                    <div class="metric-icon-box">⏳</div>
+                </div>
+            </div>
+
+            <!-- Tabbed Table Area -->
+            <div class="admin-tabs-section">
+                <!-- Header with tabs and export controls -->
+                <div class="admin-tabs-header">
+                    <div class="admin-tabs">
+                        <button class="admin-tab-btn active" id="tabInquiries">Inquiries Database</button>
+                        <button class="admin-tab-btn" id="tabApplications">Careers Database</button>
+                    </div>
+                    
+                    <div class="admin-actions-bar">
+                        <div class="admin-search-wrapper">
+                            <span class="admin-search-icon">🔍</span>
+                            <input type="text" class="admin-search-input" id="adminSearch" placeholder="Search records...">
+                        </div>
+                        <button class="admin-export-btn" id="adminExport">
+                            <span>📊</span> Export to Excel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Table Content Container -->
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr id="tableHeaderRow">
+                                <!-- Headers populated dynamically -->
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Rows populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Modal Details Drawer (details popup) -->
+    <div class="admin-modal" id="detailsModal">
+        <div class="admin-modal-card">
+            <div class="admin-modal-header">
+                <h3 class="admin-modal-title" id="modalTitle">Record Details</h3>
+                <button class="admin-modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+                <div class="modal-details-grid" id="modalDetailsGrid">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container footer-bottom" style="border:none; padding-top:0;">
+            <p>&copy; 2026 SMK Electronics (Phils.) Corporation. Admin Console. Authorized Access Only.</p>
+        </div>
+    </footer>
+
+    <!-- JS Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/email-simulator.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
